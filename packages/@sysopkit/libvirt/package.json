@@ -1,6 +1,6 @@
 {
   "name": "@sysopkit/libvirt",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Libvirt virtualization operations for SysopKit (Bun-only)",
   "keywords": [
     "sysopkit"
