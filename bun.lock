@@ -27,7 +27,7 @@
     },
     "packages/@sysopkit/linux": {
       "name": "@sysopkit/linux",
-      "version": "0.7.0",
+      "version": "0.8.0",
       "devDependencies": {
         "@sysopkit/test-utils": "workspace:*",
       },
