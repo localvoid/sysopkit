@@ -55,7 +55,7 @@
     },
     "packages/sysopkit": {
       "name": "sysopkit",
-      "version": "0.7.0",
+      "version": "0.8.0",
     },
     "tests": {
       "name": "sysopkit-tests",
