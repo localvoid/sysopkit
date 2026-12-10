@@ -20,7 +20,7 @@ The Bun install cache accumulates every downloaded package version. It lives at 
 
 The original version of this post tested extracted packages with hard-link counts alone. That test stopped finding anything after Bun 1.4.
 
-Bun 1.3 made the isolated linker the default for workspaces. Bun 1.4 made isolated installs use a global virtual store. Bun now materializes each package once under `cache/links/<entry>/` and hard-links the extracted `name@version@@@1/` copy from there. Projects hold no file hard links at all. Each project symlinks `node_modules/.bun/<entry>` to its store entry. Every extracted file therefore keeps a link count of at least 2 from inside the cache itself, even after the last project stops using it. On my cache the old test kept all 199 extracted directories and removed none. Most of the cache had also moved outside the old glob patterns, into 1,912 `links/` entries.
+Bun 1.3 made the isolated linker the default for workspaces. Bun 1.4 made isolated installs use a global virtual store. Bun now materializes each package once under `cache/links/<entry>/` and hard-links the extracted `name@version@@@1/` copy from there. Projects hold no file hard links at all. Each project symlinks `node_modules/.bun/<entry>` to its store entry. Every extracted file therefore keeps a link count of at least 2 from inside the cache itself, even after the last project stops using it.
 
 The script now finds live entries through project `.bun` symlinks, deletes unreferenced store entries first, and only then applies the hard-link test to extracted directories. With the dead store entries gone, a remaining extra hard link means a real project copy again.
 
