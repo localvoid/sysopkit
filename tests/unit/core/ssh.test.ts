@@ -2,7 +2,7 @@ import { afterEach, describe, expect, test } from 'bun:test';
 import * as fs from 'node:fs/promises';
 import * as os from 'node:os';
 import { join } from 'node:path';
-import { SSHConnector, removeKnownHost } from 'sysopkit/connector/ssh';
+import { removeKnownHost, SSHConnector } from 'sysopkit/connector/ssh';
 
 let tmpDirs: string[] = [];
 

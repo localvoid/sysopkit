@@ -14,9 +14,9 @@ Typed UCI builders (`@sysopkit/openwrt/uci/*`). Pure serializers: no transport, 
 3. Latch the change, then reload the owning subsystem only when it fired.
 
 ```typescript
-import type { UciNetwork } from '@sysopkit/openwrt/uci/network';
 import { serializeUci } from '@sysopkit/openwrt/uci';
-import { onChange, latch } from 'sysopkit';
+import type { UciNetwork } from '@sysopkit/openwrt/uci/network';
+import { latch, onChange } from 'sysopkit';
 import { createFile } from 'sysopkit/op/file';
 import { sh } from 'sysopkit/op/sh';
 

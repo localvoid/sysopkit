@@ -13,7 +13,7 @@
 import type { ExecutionContext } from '../core/context.js';
 import { emitChanged, task } from '../core/context.js';
 import { VERBOSITY_TRACE } from '../core/reporter.js';
-import { $_, ShellError, sh } from './sh.js';
+import { $_, sh, ShellError } from './sh.js';
 
 /** Path type: regular file. */
 const PATH_REGULAR_FILE = 1;

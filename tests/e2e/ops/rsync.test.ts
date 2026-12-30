@@ -8,10 +8,10 @@ import { rsyncPull, rsyncPush } from 'sysopkit/op/rsync';
 import { sh } from 'sysopkit/op/sh';
 
 import {
+  type Container,
   remoteTempPath,
   sharedPodman,
   startSharedContainer,
-  type Container,
 } from '../container.js';
 import { EXPECTED_FILES, RSYNC_FIXTURES, verifyRemoteFiles } from '../rsync.js';
 

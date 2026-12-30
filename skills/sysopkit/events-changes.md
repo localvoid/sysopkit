@@ -15,7 +15,7 @@ const CHANGE_EVENT: Event<ChangeEntry | ChangeEntry[]>;
 ```
 
 ```typescript
-import { emit, emitChanged, onChange, latch, task } from 'sysopkit';
+import { emit, emitChanged, latch, onChange, task } from 'sysopkit';
 
 emitChanged({ type: 'file', resource: '/etc/foo.conf', to: 'updated' });
 emit(MY_EVENT, payload); // custom events: define your own Event<T> symbol
@@ -27,7 +27,7 @@ emit(MY_EVENT, payload); // custom events: define your own Event<T> symbol
 ## Subscribe for a scope
 
 ```typescript
-import { onChange, latch } from 'sysopkit';
+import { latch, onChange } from 'sysopkit';
 
 const restarted = latch();
 await onChange(restarted, async () => {

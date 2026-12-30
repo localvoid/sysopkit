@@ -4,7 +4,7 @@ description: Create and remove system users and groups.
 ---
 
 ```ts
-import { createUser, deleteUser, createGroup, deleteGroup } from 'sysopkit/op/users';
+import { createGroup, createUser, deleteGroup, deleteUser } from 'sysopkit/op/users';
 ```
 
 ## createUser()

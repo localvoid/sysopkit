@@ -8,10 +8,10 @@ import { $_, sh } from 'sysopkit/op/sh';
 import { resolveTools, which } from 'sysopkit/op/which';
 
 import {
+  type Container,
   remoteTempPath,
   sharedPodman,
   startSharedContainer,
-  type Container,
 } from '../container.js';
 
 /** Starts a TCP server via bun (parity images have no python3). Returns pid file. */

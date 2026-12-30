@@ -5,10 +5,10 @@ import {
   parsePoolXml,
   parseVolumeInfo,
   parseVolumeList,
+  type PoolConf,
   poolConfigMatches,
   serializePoolXml,
   serializeVolumeXml,
-  type PoolConf,
   type VolumeConf,
 } from '@sysopkit/libvirt/storage';
 

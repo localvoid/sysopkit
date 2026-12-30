@@ -4,7 +4,7 @@ description: Kernel module management, ring buffer, and kexec operations.
 ---
 
 ```ts
-import { dmesg, lsmod, modinfo, kexecLoad, kexecExec } from '@sysopkit/linux/kernel';
+import { dmesg, kexecExec, kexecLoad, lsmod, modinfo } from '@sysopkit/linux/kernel';
 ```
 
 ## dmesg()

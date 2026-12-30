@@ -10,11 +10,11 @@ import { type Connector } from './connector.js';
 import { AbortError } from './errors.js';
 import { CHANGE_EVENT, type ChangeEntry, type Event } from './events.js';
 import {
+  type Reporter,
+  type Verbosity,
   VERBOSITY_DEBUG,
   VERBOSITY_MINIMAL,
   VERBOSITY_NORMAL,
-  type Reporter,
-  type Verbosity,
 } from './reporter.js';
 import { type Var } from './vars.js';
 

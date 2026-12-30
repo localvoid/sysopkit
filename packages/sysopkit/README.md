@@ -160,8 +160,7 @@ await apply('name', hosts.getAll(), async (ctx) => {}, { batchSize: 5, maxFailPe
 ## Events and Change Tracking
 
 ```typescript
-import { onChange, latch, emitChanged } from 'sysopkit';
-import { task } from 'sysopkit';
+import { emitChanged, latch, onChange, task } from 'sysopkit';
 
 const restart = latch();
 await onChange(restart, async () => {
@@ -181,10 +180,7 @@ if (restart()) {
 ## Utilities
 
 ```typescript
-import { retry } from 'sysopkit';
-import { timeout } from 'sysopkit';
-import { sleep } from 'sysopkit';
-import { waitUntil, waitForReady } from 'sysopkit';
+import { retry, sleep, timeout, waitForReady, waitUntil } from 'sysopkit';
 
 await retry({ attempts: 3, delay: 1000, backoff: 'exponential' }, () =>
   sh('curl -sf http://api/health'),

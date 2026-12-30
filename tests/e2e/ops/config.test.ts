@@ -3,8 +3,12 @@ import { getIwdNetworkPath, type IwdMainConf, type IwdPskConf } from '@sysopkit/
 import { parseLimitsConf, serializeLimitsConf } from '@sysopkit/linux/limits';
 import { serializeSudoersConf } from '@sysopkit/linux/sudoers';
 import { parseSysctlConf, serializeSysctlConf } from '@sysopkit/linux/sysctl';
-import { parseSysusersConf, serializeSysusersConf } from '@sysopkit/linux/systemd';
-import { parseTmpFilesConf, serializeTmpFilesConf } from '@sysopkit/linux/systemd';
+import {
+  parseSysusersConf,
+  parseTmpFilesConf,
+  serializeSysusersConf,
+  serializeTmpFilesConf,
+} from '@sysopkit/linux/systemd';
 import { readFile, writeFile } from 'sysopkit/op/file';
 import { serializeIni } from 'sysopkit/op/ini';
 import { parseHosts, serializeHosts } from 'sysopkit/op/net';
@@ -12,10 +16,10 @@ import { sh } from 'sysopkit/op/sh';
 import { serializeSshConf } from 'sysopkit/op/ssh';
 
 import {
+  type Container,
   remoteTempPath,
   sharedPodman,
   startSharedContainer,
-  type Container,
 } from '../container.js';
 
 describe('config file ops', () => {

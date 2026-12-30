@@ -5,10 +5,10 @@ import { createDir, getPathInfo, readFile, writeFile } from 'sysopkit/op/file';
 import { sh } from 'sysopkit/op/sh';
 
 import {
+  type Container,
   remoteTempPath,
   sharedSsh,
   startSharedSshContainer,
-  type Container,
 } from '../container.js';
 
 /**

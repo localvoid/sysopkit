@@ -6,7 +6,7 @@ import { exec } from 'sysopkit/op/exec';
 import { $_, sh } from 'sysopkit/op/sh';
 import { showGpgKeys } from 'sysopkit/utils/gpg';
 
-import { sharedPodman, startSharedContainer, type Container } from '../container.js';
+import { type Container, sharedPodman, startSharedContainer } from '../container.js';
 
 function uniqueKeyName(prefix: string): string {
   return `${prefix}${randomUUID().slice(0, 8)}`.toLowerCase();

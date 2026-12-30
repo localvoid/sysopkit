@@ -19,7 +19,7 @@ type Event<T> = symbol & {
 Use `emit()` to dispatch events from any context:
 
 ```ts
-import { emit, task, type Event } from 'sysopkit';
+import { emit, type Event, task } from 'sysopkit';
 
 const MY_EVENT: Event<string> = Symbol('my.event');
 
@@ -83,7 +83,7 @@ emitChanged({
 Use `onChange()` to register a scoped change listener for the duration of a function:
 
 ```ts
-import { onChange, latch } from 'sysopkit';
+import { latch, onChange } from 'sysopkit';
 
 const restart = latch();
 await onChange(restart, async () => {

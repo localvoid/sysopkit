@@ -37,7 +37,7 @@ interface Process {
 Runs commands directly on the local host.
 
 ```ts
-import { start, apply } from 'sysopkit';
+import { apply, start } from 'sysopkit';
 import { LocalConnector } from 'sysopkit/connector/local';
 
 await start(async () => {

@@ -4,7 +4,7 @@
  * Entry point for infrastructure automation workflows.
  */
 
-import { createRootContext, runWithContext, type ExecutionContext } from './core/context.js';
+import { createRootContext, type ExecutionContext, runWithContext } from './core/context.js';
 import {
   type Reporter,
   VERBOSITY_DEBUG,

@@ -7,12 +7,12 @@ Manage virtual machines with `DomainConf` instead of hand-written XML. `virsh` r
 
 ```ts
 import {
-  createSnapshot,
   changeDomainMedia,
+  createSnapshot,
   defineDomain,
   destroyDomain,
-  getDomainIfAddr,
   getDomain,
+  getDomainIfAddr,
   getDomainInfo,
   listDomains,
   listSnapshots,
@@ -166,8 +166,8 @@ import type {
   DomainConf,
   DomainDisk,
   DomainFilesystem,
-  DomainInterface,
   DomainInfo,
+  DomainInterface,
   DomainVideo,
 } from '@sysopkit/libvirt/domain';
 import { domainConfigMatches, parseDomainXml, serializeDomainXml } from '@sysopkit/libvirt/domain';

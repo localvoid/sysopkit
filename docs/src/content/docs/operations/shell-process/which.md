@@ -4,7 +4,7 @@ description: Resolve tool paths via `command -v`.
 ---
 
 ```ts
-import { tryWhich, which, resolveTools } from 'sysopkit/op/which';
+import { resolveTools, tryWhich, which } from 'sysopkit/op/which';
 ```
 
 ## which()

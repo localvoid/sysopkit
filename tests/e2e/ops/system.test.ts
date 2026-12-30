@@ -7,7 +7,7 @@ import { getOSInfo } from '@sysopkit/linux/os';
 import { readFile } from 'sysopkit/op/file';
 import { parseShellConf } from 'sysopkit/op/sh';
 
-import { sharedPodman, startSharedContainer, type Container } from '../container.js';
+import { type Container, sharedPodman, startSharedContainer } from '../container.js';
 
 describe('system info ops', () => {
   let shared: Container;

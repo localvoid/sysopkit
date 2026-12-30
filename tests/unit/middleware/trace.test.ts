@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { withMockContext, mockSpawn, trackChanged } from '@sysopkit/test-utils';
+import { mockSpawn, trackChanged, withMockContext } from '@sysopkit/test-utils';
 import { context, emitChanged, type Process } from 'sysopkit';
 import { trace } from 'sysopkit/middleware/trace';
 

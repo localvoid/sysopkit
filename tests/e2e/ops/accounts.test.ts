@@ -10,17 +10,17 @@ import {
   deleteGroup,
   deleteUser,
   getCurrentUser,
+  GROUP_PATH,
   parseGroupFile,
   parsePasswdFile,
-  GROUP_PATH,
   PASSWD_PATH,
 } from 'sysopkit/op/users';
 
 import {
+  type Container,
   remoteTempPath,
   sharedPodman,
   startSharedContainer,
-  type Container,
 } from '../container.js';
 
 function uniqueName(prefix: string): string {

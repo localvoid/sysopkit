@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { MockReporter } from '@sysopkit/test-utils';
 import { apply, VERBOSITY_DEBUG } from 'sysopkit';
 import { LocalConnector } from 'sysopkit/connector/local';
-import { resolveInventory, type ConnectorFactory } from 'sysopkit/inventory';
+import { type ConnectorFactory, resolveInventory } from 'sysopkit/inventory';
 import { main, start } from 'sysopkit/start';
 
 function expectExitCode(expected: number): void {

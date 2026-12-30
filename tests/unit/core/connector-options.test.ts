@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { MockReporter, withMockContext } from '@sysopkit/test-utils';
 import {
+  type Connector,
   ConnectorMiddleware,
   context,
   createConnectorContext,
@@ -8,7 +9,6 @@ import {
   middleware,
   runWithContext,
   updateConnectorOptions,
-  type Connector,
 } from 'sysopkit';
 import { SSHConnector } from 'sysopkit/connector/ssh';
 

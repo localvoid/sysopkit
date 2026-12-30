@@ -16,11 +16,11 @@ import { $_, sh } from 'sysopkit/op/sh';
 
 import {
   diffPackages,
+  type DnfChanges,
   parseInstalledPackages,
   parseInstallonlyNames,
   splitByPresence,
   splitUpgradeCandidates,
-  type DnfChanges,
 } from './dnf-common.js';
 
 /** DNF4 repository configuration in INI format (.repo files). */

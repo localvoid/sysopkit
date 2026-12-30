@@ -4,17 +4,17 @@ import {
   createConnectorContext,
   createRootContext,
   createTaskContext,
+  type ExecutionContext,
   VERBOSITY_DEBUG,
   VERBOSITY_NORMAL,
-  type ExecutionContext,
 } from 'sysopkit';
 import { ConsoleReporter, type ConsoleStream } from 'sysopkit/reporter/console';
 import {
   findSlotKey,
   resolveTuiEnabled,
+  type SlotContext,
   stripAnsi,
   truncateToWidth,
-  type SlotContext,
 } from 'sysopkit/reporter/tui';
 
 function fakeStream(captured: string[], columns = 80): ConsoleStream {

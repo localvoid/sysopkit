@@ -1,7 +1,7 @@
 # Other middleware: trace, expect, transform-cmd
 
 ```typescript
-import { middleware, ConnectorMiddleware } from 'sysopkit';
+import { ConnectorMiddleware, middleware } from 'sysopkit';
 ```
 
 `middleware()` creates a `DEBUG`-verbosity child frame whose connector is `wrap(parent.conn, parent)`. Layers stack by nesting; execution order follows it (`sudo → trace → connector` means sudo wraps trace wraps the raw connector).

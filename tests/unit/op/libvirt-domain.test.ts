@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import {
   _snapshotDiskspec,
   _snapshotMemspec,
+  type DomainConf,
   domainConfigMatches,
   normalizeDomainState,
   parseDomainIfAddr,
@@ -10,7 +11,6 @@ import {
   parseDomainXml,
   parseSnapshotList,
   serializeDomainXml,
-  type DomainConf,
 } from '@sysopkit/libvirt/domain';
 
 const BASIC: DomainConf = {

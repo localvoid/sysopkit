@@ -2,11 +2,11 @@ import { describe, expect, test } from 'bun:test';
 import {
   _propagationSatisfied,
   filterRelevantSubmounts,
+  type FstabEntry,
   parseFindmntInfo,
   parseFstab,
   parseSubmountTargets,
   serializeFstab,
-  type FstabEntry,
 } from 'sysopkit/op/mount';
 
 // Unit scope: findmnt JSON parsing and fstab serialization only (pure,

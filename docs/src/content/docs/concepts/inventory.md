@@ -50,7 +50,7 @@ Host-level variables override group-level variables, which override inventory-le
 - Implements `AsyncDisposable` for bulk cleanup
 
 ```ts
-import { start, apply } from 'sysopkit';
+import { apply, start } from 'sysopkit';
 import { resolveInventory } from 'sysopkit/inventory';
 import { sh } from 'sysopkit/op/sh';
 

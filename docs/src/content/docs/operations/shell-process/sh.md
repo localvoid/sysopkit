@@ -38,7 +38,7 @@ class ShellError extends ExecError {
 Quote a value for safe interpolation into a shell command:
 
 ```ts
-import { sh, $_ } from 'sysopkit/op/sh';
+import { $_, sh } from 'sysopkit/op/sh';
 
 const text = await sh(`cat ${$_(filePath)}`);
 ```

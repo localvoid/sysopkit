@@ -2,10 +2,10 @@ import { describe, expect, test } from 'bun:test';
 import { LocalConnector } from 'sysopkit/connector/local';
 import { SSHConnector } from 'sysopkit/connector/ssh';
 import {
-  resolveInventory,
   type BaseHostConfig,
   type ConnectorFactory,
   type Inventory,
+  resolveInventory,
   type SshHostConfig,
 } from 'sysopkit/inventory';
 

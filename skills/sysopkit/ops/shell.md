@@ -3,7 +3,7 @@
 ```typescript
 import { bash } from 'sysopkit/op/bash';
 import { exec } from 'sysopkit/op/exec';
-import { sh, $_ } from 'sysopkit/op/sh';
+import { $_, sh } from 'sysopkit/op/sh';
 import { tryWhich, which } from 'sysopkit/op/which';
 
 await exec(['systemctl', 'restart', 'nginx']); // raw argv, no throw, inspect exitCode

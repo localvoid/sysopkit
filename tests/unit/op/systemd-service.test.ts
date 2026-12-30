@@ -7,7 +7,7 @@ import {
   startService,
   stopService,
 } from '@sysopkit/linux/systemd';
-import { mockSpawn, withMockContext, type MockContext } from '@sysopkit/test-utils';
+import { type MockContext, mockSpawn, withMockContext } from '@sysopkit/test-utils';
 import { CHANGE_EVENT, type ChangeEntry } from 'sysopkit';
 
 // Daemon-control scope: no systemd PID1 in containers, so behavior

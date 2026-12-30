@@ -1,17 +1,17 @@
 import { expect, type Mock, mock } from 'bun:test';
 import {
   apply,
-  context,
-  ConnectorBase,
-  createRootContext,
-  runWithContext,
   CHANGE_EVENT,
   type Connector,
+  ConnectorBase,
+  context,
+  createRootContext,
   type Event,
-  type Verbosity,
-  type Reporter,
   type ExecutionContext,
   type Process,
+  type Reporter,
+  runWithContext,
+  type Verbosity,
 } from 'sysopkit';
 
 const TEXT_DECODER = new TextDecoder();

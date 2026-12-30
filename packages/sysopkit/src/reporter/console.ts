@@ -6,7 +6,7 @@
 
 import { type ExecutionContext } from '../core/context.js';
 import { CHANGE_EVENT, type ChangeEntry, type Event } from '../core/events.js';
-import { VERBOSITY_DEBUG, type Reporter, type Verbosity } from '../core/reporter.js';
+import { type Reporter, type Verbosity, VERBOSITY_DEBUG } from '../core/reporter.js';
 import { ExecError } from '../utils/process.js';
 import { $_ } from '../utils/shell.js';
 import {

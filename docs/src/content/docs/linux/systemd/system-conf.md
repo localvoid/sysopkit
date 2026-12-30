@@ -8,9 +8,9 @@ Type definitions for `system.conf` / `user.conf` — the system and session serv
 ```ts
 import type {
   SystemManagerConf,
+  SystemManagerCPUPressureWatch,
   SystemManagerCrashAction,
   SystemManagerCtrlAltDelBurstAction,
-  SystemManagerCPUPressureWatch,
   SystemManagerIOPressureWatch,
   SystemManagerLogTarget,
   SystemManagerMemoryPressureWatch,

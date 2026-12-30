@@ -8,31 +8,31 @@ Type definitions for systemd-networkd configuration files: `.link`, `.network`, 
 ```ts
 import type {
   LinkConf,
-  LinkMatch,
-  LinkLink,
-  LinkSRIOV,
   LinkEnergyEfficientEthernet,
+  LinkLink,
+  LinkMatch,
+  LinkSRIOV,
 } from '@sysopkit/linux/systemd/networkd/link';
 import type {
-  NetDevConf,
+  NetDevBond,
   NetDevBridge,
+  NetDevConf,
+  NetDevTunnel,
   NetDevVLAN,
   NetDevVXLAN,
-  NetDevTunnel,
   NetDevWireGuard,
   NetDevWireGuardPeer,
-  NetDevBond,
 } from '@sysopkit/linux/systemd/networkd/netdev';
 import type {
-  NetworkConf,
-  NetworkMatch,
-  NetworkLink,
-  NetworkNetwork,
   NetworkAddress,
-  NetworkRoute,
+  NetworkBridgePort,
+  NetworkConf,
   NetworkDHCPv4,
   NetworkDHCPv6,
-  NetworkBridgePort,
+  NetworkLink,
+  NetworkMatch,
+  NetworkNetwork,
+  NetworkRoute,
 } from '@sysopkit/linux/systemd/networkd/network';
 ```
 

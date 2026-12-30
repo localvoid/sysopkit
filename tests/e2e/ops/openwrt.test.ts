@@ -5,10 +5,10 @@ import { getPathInfo, readFile, writeFile } from 'sysopkit/op/file';
 import { sh } from 'sysopkit/op/sh';
 
 import {
+  type Container,
   remoteTempPath,
   sharedPodman,
   startSharedContainer,
-  type Container,
 } from '../container.js';
 
 /** OpenWrt is non-parity: only `sh` + busybox applets, no sudo user. */

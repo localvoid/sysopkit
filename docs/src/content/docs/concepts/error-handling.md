@@ -52,8 +52,7 @@ await start(async (ctx) => {
 Operations wrap their underlying failure cause in `OperationError`:
 
 ```ts
-import { apply } from 'sysopkit';
-import { OperationError } from 'sysopkit';
+import { apply, OperationError } from 'sysopkit';
 
 await apply('configure', conn, async (ctx) => {
   try {

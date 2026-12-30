@@ -33,10 +33,10 @@ import {
   childElement,
   childText,
   isXmlElement,
+  type MutableXmlElement,
   parseXmlDocument,
   stringifyXmlDocument,
   xmlAttr,
-  type MutableXmlElement,
   type XmlDocument,
   type XmlValue,
 } from './xml.js';

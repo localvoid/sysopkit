@@ -3,7 +3,7 @@
 Config modules are mostly pure `parse*`/`serialize*` functions plus path constants. The workflow is always: build the typed object, serialize, write idempotently, reload the subsystem.
 
 ```typescript
-import { SYSCTL_DROP_IN_PATH, serializeSysctlConf } from '@sysopkit/linux/sysctl';
+import { serializeSysctlConf, SYSCTL_DROP_IN_PATH } from '@sysopkit/linux/sysctl';
 import { createFile } from 'sysopkit/op/file';
 
 await createFile({

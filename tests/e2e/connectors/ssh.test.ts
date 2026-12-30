@@ -9,10 +9,10 @@ import { rsyncPull, rsyncPush } from 'sysopkit/op/rsync';
 import { sh } from 'sysopkit/op/sh';
 
 import {
+  type Container,
   remoteTempPath,
   sharedSsh,
   startSharedSshContainer,
-  type Container,
 } from '../container.js';
 import {
   EXPECTED_FILES,

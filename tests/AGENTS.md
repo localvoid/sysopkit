@@ -13,13 +13,13 @@ Each test file shares long-lived containers via `beforeAll`/`afterAll` — do NO
 Distros are explicit: every suite picks one via `ContainerOptions.distro` (registry in `tests/e2e/images.ts`, majors pinned). SSH-based suites run on `debian` (OpenSSH) and `openwrt` (dropbear).
 
 ```typescript
-import { beforeAll, afterAll } from 'bun:test';
+import { afterAll, beforeAll } from 'bun:test';
 
 import {
+  type Container,
   remoteTempPath,
   sharedPodman, // or sharedSsh / startSharedSshContainer (debian + openwrt)
   startSharedContainer,
-  type Container,
 } from '../container.js';
 
 let shared: Container;

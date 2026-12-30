@@ -4,7 +4,7 @@ description: Synchronize files with rsync, pushing to or pulling from the target
 ---
 
 ```ts
-import { rsyncPush, rsyncPull } from 'sysopkit/op/rsync';
+import { rsyncPull, rsyncPush } from 'sysopkit/op/rsync';
 ```
 
 ## rsyncPush()

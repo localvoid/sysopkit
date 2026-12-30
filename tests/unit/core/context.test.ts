@@ -1,7 +1,7 @@
-import type { Var } from 'sysopkit';
 import { describe, expect, test } from 'bun:test';
 import { withMockContext } from '@sysopkit/test-utils';
-import { emitChanged, onChange, type ChangeEntry, task, utility } from 'sysopkit';
+import type { Var } from 'sysopkit';
+import { type ChangeEntry, emitChanged, onChange, task, utility } from 'sysopkit';
 
 describe('changed()', () => {
   test('emits change event with single entry', async () => {

@@ -1,13 +1,13 @@
 import { describe, expect, test } from 'bun:test';
 import { text } from 'node:stream/consumers';
-import { mockSpawn, withMockContext, MockConnector } from '@sysopkit/test-utils';
+import { MockConnector, mockSpawn, withMockContext } from '@sysopkit/test-utils';
 import {
   sudo,
-  SudoMiddleware,
   SUDO_PASSWORD,
   SUDO_PRESERVE_ENV,
   SUDO_ROLE,
   SUDO_USER,
+  SudoMiddleware,
 } from 'sysopkit/middleware/sudo';
 import { spawn } from 'sysopkit/op/exec';
 

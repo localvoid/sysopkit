@@ -34,13 +34,13 @@ import {
   childElement,
   childText,
   isXmlElement,
+  type MutableXmlElement,
   parseXmlDocument,
   stringifyXmlDocument,
   xmlAttr,
-  xmlText,
-  type MutableXmlElement,
   type XmlDocument,
   type XmlElement,
+  xmlText,
   type XmlValue,
 } from './xml.js';
 

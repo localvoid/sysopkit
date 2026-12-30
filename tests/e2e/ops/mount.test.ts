@@ -5,10 +5,10 @@ import { mount, mountInfo, umount } from 'sysopkit/op/mount';
 import { sh } from 'sysopkit/op/sh';
 
 import {
+  type Container,
   remoteTempPath,
   sharedPodman,
   startSharedContainer,
-  type Container,
 } from '../container.js';
 
 /**

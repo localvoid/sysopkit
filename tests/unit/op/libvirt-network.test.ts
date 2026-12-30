@@ -1,12 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 import {
+  type NetworkConf,
   networkConfigMatches,
   parseNetworkDhcpHosts,
   parseNetworkInfo,
   parseNetworkList,
   parseNetworkXml,
   serializeNetworkXml,
-  type NetworkConf,
 } from '@sysopkit/libvirt/network';
 
 describe('serializeNetworkXml', () => {

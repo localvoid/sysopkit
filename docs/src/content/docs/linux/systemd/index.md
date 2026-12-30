@@ -7,22 +7,22 @@ Operations for managing systemd services, journal, daemon configuration, and sys
 
 ```ts
 import {
-  getServiceInfo,
-  enableService,
-  disableService,
-  startService,
-  stopService,
-  restartService,
-  reloadService,
   daemonReload,
+  disableService,
+  enableService,
+  getServiceInfo,
+  getSystemdConfigDropInPath,
+  getSystemdConfigPath,
+  getUnitPath,
   journalRead,
   journalVacuum,
+  reloadService,
+  restartService,
   setHostname,
-  setTimezone,
   setLocale,
-  getUnitPath,
-  getSystemdConfigPath,
-  getSystemdConfigDropInPath,
+  setTimezone,
+  startService,
+  stopService,
 } from '@sysopkit/linux/systemd';
 ```
 

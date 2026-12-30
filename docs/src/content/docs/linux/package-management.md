@@ -253,7 +253,7 @@ await updatePackages({ packages: ['nano'] });
 ## RPM
 
 ```ts
-import { getRpmVars, getRpmKeys, hasRpmKey, importRpmKey } from '@sysopkit/linux/pkg/rpm';
+import { getRpmKeys, getRpmVars, hasRpmKey, importRpmKey } from '@sysopkit/linux/pkg/rpm';
 ```
 
 ### getRpmVars()

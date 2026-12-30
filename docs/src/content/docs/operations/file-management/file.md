@@ -6,20 +6,20 @@ description: Manage files, directories, and symlinks idempotently.
 ```ts
 import {
   cp,
-  createFile,
-  deleteFile,
-  readFile,
-  writeFile,
-  touchFile,
   createDir,
-  deleteDir,
+  createFile,
   createLink,
+  deleteDir,
+  deleteFile,
   deleteLink,
-  getPathInfo,
-  getFileStat,
   findFiles,
+  getFileStat,
+  getPathInfo,
+  readFile,
   sha256,
   sha512,
+  touchFile,
+  writeFile,
 } from 'sysopkit/op/file';
 ```
 

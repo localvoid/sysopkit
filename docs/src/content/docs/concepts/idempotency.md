@@ -36,7 +36,7 @@ emitChanged({
 Use `onChange()` with `latch()` to conditionally run follow-up actions only when something actually changed:
 
 ```ts
-import { onChange, latch } from 'sysopkit';
+import { latch, onChange } from 'sysopkit';
 
 const restart = latch();
 

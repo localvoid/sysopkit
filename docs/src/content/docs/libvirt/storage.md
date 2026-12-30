@@ -82,8 +82,13 @@ All operations accept an optional connection URI (`{ uri: 'qemu:///system' }`). 
 
 ```ts
 import type { PoolConf, PoolInfo, VolumeConf, VolumeInfo } from '@sysopkit/libvirt/storage';
-import { poolConfigMatches, serializePoolXml, serializeVolumeXml } from '@sysopkit/libvirt/storage';
-import { parsePoolXml, parseVolumeInfo } from '@sysopkit/libvirt/storage';
+import {
+  parsePoolXml,
+  parseVolumeInfo,
+  poolConfigMatches,
+  serializePoolXml,
+  serializeVolumeXml,
+} from '@sysopkit/libvirt/storage';
 ```
 
 - `serializePoolXml(conf)` / `parsePoolXml(xml)` — build and read pool XML.

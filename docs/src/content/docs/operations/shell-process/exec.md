@@ -4,7 +4,7 @@ description: Spawn processes and collect their output via the active connector.
 ---
 
 ```ts
-import { spawn, exec } from 'sysopkit/op/exec';
+import { exec, spawn } from 'sysopkit/op/exec';
 ```
 
 ## spawn()

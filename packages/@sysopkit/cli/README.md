@@ -13,7 +13,7 @@ bun add @sysopkit/cli
 ## Usage
 
 ```typescript
-import { password, select, multiselect, confirm, InterruptError } from '@sysopkit/cli';
+import { confirm, InterruptError, multiselect, password, select } from '@sysopkit/cli';
 
 try {
   const pwd = await password('Enter sudo password: ');

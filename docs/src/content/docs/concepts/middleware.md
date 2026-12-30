@@ -20,7 +20,7 @@ await sudo(async () => {
 Options can be passed explicitly or read from context variables:
 
 ```ts
-import { sudo, SUDO_USER, SUDO_PASSWORD } from 'sysopkit/middleware/sudo';
+import { sudo, SUDO_PASSWORD, SUDO_USER } from 'sysopkit/middleware/sudo';
 
 await sudo(
   async () => {

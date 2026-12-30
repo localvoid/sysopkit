@@ -6,10 +6,10 @@ import {
   updatePackages,
 } from '@sysopkit/linux/pkg/apk';
 import { trackChanged } from '@sysopkit/test-utils';
-import { onChange, type ChangeEntry } from 'sysopkit';
+import { type ChangeEntry, onChange } from 'sysopkit';
 import { sh } from 'sysopkit/op/sh';
 
-import { sharedPodman, startSharedContainer, type Container } from '../container.js';
+import { type Container, sharedPodman, startSharedContainer } from '../container.js';
 
 /** Collects change entries emitted while `fn` runs. */
 async function collectChanges(fn: () => Promise<void>): Promise<ChangeEntry[]> {

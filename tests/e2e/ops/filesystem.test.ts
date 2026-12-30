@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { trackChanged } from '@sysopkit/test-utils';
-import { onChange, waitUntil, type ChangeEntry } from 'sysopkit';
+import { type ChangeEntry, onChange, waitUntil } from 'sysopkit';
 import { exec } from 'sysopkit/op/exec';
 import {
   cp,
@@ -27,10 +27,10 @@ import { tar, untar } from 'sysopkit/op/tar';
 import { withTempDir, withTempFile } from 'sysopkit/op/temp';
 
 import {
+  type Container,
   remoteTempPath,
   sharedPodman,
   startSharedContainer,
-  type Container,
 } from '../container.js';
 
 describe('filesystem ops', () => {

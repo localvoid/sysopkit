@@ -98,7 +98,7 @@ await sudo(async () => {
 Use `onChange()` to react to config changes:
 
 ```ts
-import { onChange, latch } from 'sysopkit';
+import { latch, onChange } from 'sysopkit';
 
 const configChanged = latch();
 await onChange(configChanged, async () => {
@@ -143,7 +143,7 @@ await sudo(async () => {
 ## Complete Script
 
 ```ts
-import { apply, task, onChange, latch } from 'sysopkit';
+import { apply, latch, onChange, task } from 'sysopkit';
 import { SSHConnector } from 'sysopkit/connector/ssh';
 import { sudo } from 'sysopkit/middleware/sudo';
 import { createFile } from 'sysopkit/op/file';
