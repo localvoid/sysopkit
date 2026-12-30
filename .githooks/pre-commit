@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+
+bun fmt --staged
+bun lint --staged
+bun run build

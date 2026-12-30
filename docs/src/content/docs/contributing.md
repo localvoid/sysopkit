@@ -20,7 +20,7 @@ Open an issue with the "enhancement" label. Describe the feature, its use case, 
 
 ## Pull Requests
 
-1. Fork the repository and branch from `main`
+1. Fork the repository and branch from `main`. Enable the tracked git hooks once after cloning (`git config core.hooksPath .githooks`) so formatting, lint and type checking run at commit time.
 2. Make logically grouped commits with clear messages
 3. Run tests and type checking:
    ```bash

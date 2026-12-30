@@ -109,8 +109,7 @@ packages/
 
 ## Commands
 
-- `bun run lint` - lint (`bun lint`, config in `.oxlintrc.json`)
-- `bun run format` - format (`bun fmt`, config in `.oxfmtrc.json`)
+- `bun run lint` - lint
 - `bun run test` - unit tests
 - `bun run test -- "{test path}"` - filter by file
 - `bun run test -- -t "{test name}"` - filter by name (supports regex)
