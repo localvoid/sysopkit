@@ -70,7 +70,6 @@ Rules:
 
 ```
 unit/
-  timers.ts # drainFakeTimers helper (native jest fake timers)
   inventory.test.ts
   start.test.ts
   core/
@@ -174,20 +173,20 @@ await using tmp = await fs.mkdtempDisposable(join(os.tmpdir(), 'sysopkit-test-')
 
 ### Fake Timers
 
-Use `jest.useFakeTimers()` from `bun:test` directly. Restore real timers in `afterEach` so a failing test can't leak fake time into other tests. To drain timers scheduled from promise continuations (retry delays, polling loops), use the shared `drainFakeTimers()` helper in `tests/unit/timers.ts` — the synchronous `jest.runAllTimers()` returns early when no timer is pending yet at call time.
+Use `jest.useFakeTimers()` from `bun:test` directly. Restore real timers in `afterEach` so a failing test can't leak fake time into other tests. To drain timers scheduled from promise continuations (retry delays, polling loops), use the native async variants (`jest.runAllTimersAsync()`, `jest.advanceTimersToNextTimerAsync()`, `jest.advanceTimersByTimeAsync()`) — since Bun 1.5 the synchronous advances no longer run promise callbacks between timers, so chained timers scheduled after an `await` are never picked up. If the promise being drained may reject, attach a handler before draining (`promise.catch(() => {})`): async advancing yields real event-loop turns, and a rejection that arrives unhandled makes Bun flag an unhandled error and restore real timers mid-test.
 
 ```typescript
 import { afterEach, jest } from 'bun:test';
-
-import { drainFakeTimers } from '../timers.js';
 
 afterEach(() => {
   jest.useRealTimers();
 });
 
 jest.useFakeTimers({ now: 0 });
-await drainFakeTimers(); // advance all pending timers
-jest.advanceTimersByTime(1000); // advance by ms
+const promise = retry({ attempts: 2, delay: 10 }, fn);
+promise.catch(() => {}); // awaited below; mark handled while timers drain
+await jest.runAllTimersAsync(); // advance all pending timers
+jest.advanceTimersByTime(1000); // advance by ms (sync, no promise callbacks between timers)
 ```
 
 ## Testing Utilities

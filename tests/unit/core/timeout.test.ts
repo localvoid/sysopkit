@@ -2,8 +2,6 @@ import { afterEach, describe, expect, jest, test } from 'bun:test';
 import { withMockContext } from '@sysopkit/test-utils';
 import { sleep, timeout, TimeoutError } from 'sysopkit';
 
-import { drainFakeTimers } from '../timers.js';
-
 describe('timeout', () => {
   afterEach(() => {
     jest.useRealTimers();
@@ -14,7 +12,7 @@ describe('timeout', () => {
       const result = timeout(100, async () => {
         return 'success';
       });
-      await drainFakeTimers();
+      await jest.runAllTimersAsync();
 
       expect(await result).toBe('success');
     });

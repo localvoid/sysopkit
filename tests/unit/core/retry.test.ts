@@ -2,8 +2,6 @@ import { afterEach, describe, expect, jest, test } from 'bun:test';
 import { withMockContext } from '@sysopkit/test-utils';
 import { AbortError, retry } from 'sysopkit';
 
-import { drainFakeTimers } from '../timers.js';
-
 describe('retry()', () => {
   afterEach(() => {
     jest.useRealTimers();
@@ -29,7 +27,7 @@ describe('retry()', () => {
           return 'done';
         });
 
-        await drainFakeTimers();
+        await jest.runAllTimersAsync();
         const result = await promise;
 
         expect(result).toBe('done');
@@ -47,7 +45,8 @@ describe('retry()', () => {
           throw new Error('always fails');
         });
         try {
-          await drainFakeTimers();
+          promise.catch(() => {}); // awaited below; mark handled while timers drain
+          await jest.runAllTimersAsync();
           await promise;
           expect.unreachable();
         } catch (e) {
@@ -92,7 +91,7 @@ describe('retry()', () => {
           },
         );
 
-        await drainFakeTimers();
+        await jest.runAllTimersAsync();
         const result = await promise;
 
         expect(result).toBe('done');
@@ -137,7 +136,8 @@ describe('retry()', () => {
           throw new Error('fail');
         });
         try {
-          await drainFakeTimers();
+          promise.catch(() => {}); // awaited below; mark handled while timers drain
+          await jest.runAllTimersAsync();
           await promise;
           expect.unreachable();
         } catch (e) {
@@ -160,7 +160,8 @@ describe('retry()', () => {
           throw new Error('fail');
         });
         try {
-          await drainFakeTimers();
+          promise.catch(() => {}); // awaited below; mark handled while timers drain
+          await jest.runAllTimersAsync();
           await promise;
           expect.unreachable();
         } catch (e) {
@@ -186,7 +187,8 @@ describe('retry()', () => {
           },
         );
         try {
-          await drainFakeTimers();
+          promise.catch(() => {}); // awaited below; mark handled while timers drain
+          await jest.runAllTimersAsync();
           await promise;
           expect.unreachable();
         } catch (e) {
@@ -208,7 +210,8 @@ describe('retry()', () => {
           throw new Error('connection refused');
         });
         try {
-          await drainFakeTimers();
+          promise.catch(() => {}); // awaited below; mark handled while timers drain
+          await jest.runAllTimersAsync();
           await promise;
           expect.unreachable();
         } catch (e) {
@@ -236,7 +239,8 @@ describe('retry()', () => {
           expect.unreachable();
         });
         try {
-          await drainFakeTimers();
+          promise.catch(() => {}); // awaited below; mark handled while timers drain
+          await jest.runAllTimersAsync();
           await promise;
           expect.unreachable();
         } catch (e) {
@@ -280,7 +284,7 @@ describe('retry()', () => {
           return 'done';
         });
 
-        await drainFakeTimers();
+        await jest.runAllTimersAsync();
         const result = await promise;
 
         expect(result).toBe('done');

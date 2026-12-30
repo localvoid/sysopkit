@@ -1,11 +1,22 @@
 import { describe, expect, test } from 'bun:test';
+import { MockReporter } from '@sysopkit/test-utils';
 import { apply, ApplyError, context } from 'sysopkit';
 import { LocalConnector } from 'sysopkit/connector/local';
 import { start } from 'sysopkit/start';
 
+// start() reports failures via its result instead of throwing, which would
+// silently swallow assertion errors raised inside the callback. Rethrow so
+// a failed expect inside fails the test instead of passing vacuously.
+async function startOrThrow(fn: () => Promise<void>): Promise<void> {
+  const result = await start(fn, { reporter: new MockReporter() });
+  if (!result.success) {
+    throw result.error;
+  }
+}
+
 describe('apply()', () => {
   test('throws ApplyError on single connection failure', async () => {
-    await start(async () => {
+    await startOrThrow(async () => {
       await using conn = new LocalConnector();
 
       try {
@@ -18,16 +29,16 @@ describe('apply()', () => {
         const err = e as ApplyError;
         expect(err.results).toHaveLength(1);
         expect(err.results[0].success).toBe(false);
-        expect(err.results[0].conn.name).toBe('local:');
+        expect(err.results[0].conn.name).toBe('local');
       }
     });
   });
 
   test('throws ApplyError when failures exceed threshold', async () => {
-    await start(async () => {
-      await using host1 = new LocalConnector();
-      await using host2 = new LocalConnector();
-      await using host3 = new LocalConnector();
+    await startOrThrow(async () => {
+      await using host1 = new LocalConnector({ name: 'host1' });
+      await using host2 = new LocalConnector({ name: 'host2' });
+      await using host3 = new LocalConnector({ name: 'host3' });
 
       try {
         await apply(
@@ -50,10 +61,10 @@ describe('apply()', () => {
   });
 
   test('returns results when failures within threshold', async () => {
-    await start(async () => {
-      await using host1 = new LocalConnector();
-      await using host2 = new LocalConnector();
-      await using host3 = new LocalConnector();
+    await startOrThrow(async () => {
+      await using host1 = new LocalConnector({ name: 'host1' });
+      await using host2 = new LocalConnector({ name: 'host2' });
+      await using host3 = new LocalConnector({ name: 'host3' });
 
       const results = await apply(
         'test',
