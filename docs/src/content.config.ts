@@ -11,7 +11,7 @@ export const collections = {
 
     // 2. Pass Starlight's validated frontmatter schema
     schema: docsSchema({
-      extend: (context) => blogSchema(context),
+      extend: blogSchema,
     }),
   }),
 };

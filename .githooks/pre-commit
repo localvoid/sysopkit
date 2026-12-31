@@ -2,5 +2,4 @@
 set -eu
 
 bun fmt --staged
-bun check
 bun lint --staged

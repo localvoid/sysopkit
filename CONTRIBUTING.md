@@ -110,7 +110,7 @@ git clone https://github.com/<your-username>/sysopkit
 cd sysopkit
 # Assign the original repo to a remote called "upstream"
 git remote add upstream https://github.com/<original-owner>/sysopkit
-# Point git at the tracked hooks (runs `bun fmt`, `bun lint` and `bun run build` at commit time)
+# Point git at the tracked hooks (runs `bun fmt --staged` and `bun lint --staged` at commit time; `bun lint` type-checks via `bunfig.toml`)
 git config core.hooksPath .githooks
 ```
 
