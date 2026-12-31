@@ -18,6 +18,7 @@
     "src",
     "!dist/**/*.tsbuildinfo",
     "README.md",
+    "docs",
     "LICENSE-APACHE",
     "LICENSE-MIT"
   ],
