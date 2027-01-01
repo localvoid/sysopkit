@@ -1,12 +1,11 @@
 # @sysopkit/libvirt
 
-Libvirt operations (domains, networks, storage pools/volumes) over `virsh`, with normalized TypeScript configs instead of hand-written XML. **Bun-only** — XML goes through `Bun.XML.parse`/`stringify`. Peer dependency: `sysopkit`; every function runs inside the current execution context.
+Libvirt domain/network/storage ops over `virsh`, normalized TS configs instead of hand-written XML. **Bun-only** (`Bun.XML.parse`/`stringify`). Peer dep: `sysopkit`; every function runs in the ambient frame. All ops accept optional `{ uri?: string }` (`VirshOptions`, e.g. `'qemu:///system'`); omitted = virsh default connection.
 
-Docs in this directory:
+## Docs in this directory
 
-- [Matching, idempotency and boundaries](matching.md) — wildcard field matching, `<uuid>` on redefine, raw-XML escape hatch
-
-All `virsh` operations accept an optional connection URI (`{ uri: 'qemu:///system' }`); omitted means the virsh default.
+- [Matching, idempotency and boundaries](matching.md) — drift comparison, `undefined`=wildcard, `<uuid>` on redefine, raw-XML escape hatch, `DomainConf` coverage. Read when: a define redefines unexpectedly or rejects, or a device falls outside the model.
+- [Lifecycle and inspection](lifecycle.md) — start/shutdown/snapshots/media, `updateNetwork` directives, pool/volume semantics, return values and no-op conditions. Read when: driving VM/network/storage state transitions.
 
 ## Pattern
 
@@ -29,7 +28,6 @@ await startNetwork({ name: 'default' });
 await definePool({ pool: { name: 'default', path: '/var/lib/libvirt/images' } });
 await buildPool({ name: 'default' });
 await startPool({ name: 'default' });
-
 await createVolume({ pool: 'default', volume: { name: 'guest.qcow2', capacityMiB: 20480 } });
 
 await defineDomain({
@@ -54,8 +52,8 @@ await startDomain({ name: 'guest' });
 
 | Import | Contents |
 | --- | --- |
-| `@sysopkit/libvirt/domain` | **Idempotent** `defineDomain` (`DomainConf` incl. `cdrom` devices, or raw `xml`), `undefineDomain` (`removeNvram?`, `snapshotsMetadata?`), `startDomain`, `shutdownDomain`, `destroyDomain`, `setDomainAutostart`, snapshots (`createSnapshot` with `memspec?`/`diskspecs?`, `revertSnapshot`), `changeDomainMedia` (`eject`/`insert`/`update`); `listDomains`, `listSnapshots`, `snapshotExists`, `getDomain`, `getDomainXml` (`inactive?`), `getDomainInfo`, `getDomainIfAddr` |
-| `@sysopkit/libvirt/network` | **Idempotent** `defineNetwork`, `undefineNetwork`, `startNetwork`, `destroyNetwork`, `setNetworkAutostart`; always-acts `updateNetwork` (`net-update`, all sections/commands, `live`/`config`/`current`, `parentIndex?`); `NetworkConf` (`nat`/`isolated`/`bridge`), `serializeNetworkXml`, `parseNetworkXml`, `parseNetworkDhcpHosts`, `listNetworks`, `getNetworkInfo` |
-| `@sysopkit/libvirt/storage` | **Idempotent** `definePool`, `undefinePool`, `buildPool`, `startPool`, `destroyPool`, `setPoolAutostart`, `createVolume`, `deleteVolume`; `PoolConf` (`dir`), `VolumeConf`, `listPools`, `listVolumes`, `getVolumeInfo` |
+| `@sysopkit/libvirt/domain` | **IDEMPOTENT** `defineDomain` (`{ domain: DomainConf }` or raw `{ name, xml, update? }`), `undefineDomain`; lifecycle/snapshots/media/inspection in [lifecycle](lifecycle.md); types `DomainConf`, `DomainDisk`, `DomainInterface`, `DomainFilesystem`, `DomainVideo`, `DomainInfo`; pure `serializeDomainXml`/`parseDomainXml`/`domainConfigMatches` |
+| `@sysopkit/libvirt/network` | **IDEMPOTENT** `defineNetwork` (`{ network: NetworkConf }`, modes `nat\|isolated\|bridge`, or raw), `undefineNetwork`; always-acts `updateNetwork`; types `NetworkConf`, `NetworkDhcpRange`, `NetworkDhcpHost`, `NetworkInfo`; pure `serializeNetworkXml`/`parseNetworkXml`/`parseNetworkDhcpHosts`/`networkConfigMatches` |
+| `@sysopkit/libvirt/storage` | **IDEMPOTENT** `definePool` (`{ pool: PoolConf }` — `dir` only — or raw), `undefinePool`, `buildPool`, `createVolume`, `deleteVolume`; types `PoolConf`, `VolumeConf`, `PoolInfo`, `VolumeInfo`; pure `serializePoolXml`/`parsePoolXml`/`serializeVolumeXml`/`parseVolumeInfo`/`poolConfigMatches` |
 
-Pure helpers (`parse*`/`serialize*`, config matching) run without a connector; lifecycle ops need a frame.
+Pure helpers (`parse*`/`serialize*`/`*ConfigMatches`) run without a connector. Lifecycle/stateful ops need a frame.

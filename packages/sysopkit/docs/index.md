@@ -1,12 +1,13 @@
 # sysopkit
 
-Core of SysopKit: execution context, `apply()`, inventory, connectors, middleware, events, base ops. Zero runtime dependencies. Runs on Bun, or Node 22+ (`AbortSignal.any`).
+Core: execution context (`AsyncLocalStorage`), `apply()`, inventory, connectors, middleware, events, base ops. Zero runtime deps. Bun or Node 22+ (`AbortSignal.any`, `await using`). Peer package for `@sysopkit/*` — their ops run in this context.
 
-Docs in this directory:
+## Docs in this directory
 
-- [Operations](ops.md) — op import map, idempotent vs always-acting ops
-- [Connectors and middleware](connectors-middleware.md) — transports, `sudo`/`trace`/`expect`/`chroot` wrappers
-- [Inventory and apply](inventory-apply.md) — host selection, var precedence, batching, `ApplyError`
+- [Context, events, utilities, errors](context-events.md) — frames/`task`/`utility`, vars, `onChange`/`latch`, dry-run/verbosity, `retry`/`waitUntil`/`timeout`, error classes. Read when: logging, gating follow-up work, polling after reboot, catching failures.
+- [Inventory and apply](inventory-apply.md) — host/group selection, var precedence, custom connectors, batching, `ApplyError`. Read when: targeting hosts, configuring SSH auth, handling multi-host failures.
+- [Connectors and middleware](connectors-middleware.md) — `Connector`/`Process` interfaces, local/SSH/podman transports, `sudo`/`trace`/`expect`/`chroot`/transform wrappers. Read when: privilege escalation, interactive prompts, host-key rotation, custom transports.
+- [Operations](ops.md) — per-op signatures, idempotency, options, dry-run behaviour. Read when: picking/using any `sysopkit/op/*` function.
 
 ## Entry pattern
 
@@ -15,73 +16,40 @@ import { apply } from 'sysopkit';
 import { resolveInventory } from 'sysopkit/inventory';
 import { sudo } from 'sysopkit/middleware/sudo';
 import { createFile } from 'sysopkit/op/file';
-import { sh } from 'sysopkit/op/sh';
 import { main } from 'sysopkit/start';
 
 await main(async () => {
   await using hosts = resolveInventory({
-    groups: {
-      web: { hosts: { 'web-1': { host: '192.168.1.10', options: { user: 'admin' } } } },
-    },
+    groups: { web: { hosts: { 'web-1': { host: '192.168.1.10', options: { user: 'admin' } } } } },
   });
 
   await apply('setup', hosts.getByGroup('web'), async () => {
     await sudo(async () => {
-      await sh('apt-get install -y nginx');
       await createFile({ path: '/etc/nginx/nginx.conf', content: '…' });
     });
   });
 });
 ```
 
-## Frames and rules
+## Always
 
-- **Stay in a frame.** `main()`/`start()` opens the root context; `task`, `utility`, middleware, and `apply` open child frames. Helpers called outside a frame throw `No context available`.
-- **Converge.** A playbook is done when the second run changes nothing. Gate always-acting work (`sh`, `exec`, `tar`, `curl`, `touchFile`, restarts) behind change events or explicit flags.
-- **Dispose what you open.** Inventory and connectors are `AsyncDisposable` — `await using`. A leaked SSH connector leaves its socket and tempdir behind.
-- **Report through `ctx`.** Use the callback parameter from `start`/`task`/`utility`/`apply`; fall back to `context()` only in helpers that cannot take it. `console.*` bypasses hierarchy, verbosity, and reporters.
-- **Check every host.** Multi-host `apply` below `maxFailPercent` returns mixed results without throwing — inspect each `r.success`. `connect()` failures abort the whole batch.
-
-`start()` never throws (returns `{ success, result | error, duration }`); `main()` sets `process.exitCode = 1` on failure and rethrows at debug verbosity.
+- **Stay in a frame.** `main()`/`start()` opens the root; `apply`, middleware, `task`, `utility` open children. Outside a frame `context()` throws. Built-in ops run at trace verbosity — wrap them in `task('…')` for a summary line at default verbosity (`SYSOPKIT_VERBOSITY=trace` shows each op).
+- **Converge.** Done = second run changes nothing. Gate always-acting work (`sh`, `exec`, `restartService`, `tar`, `cp`, stdout-mode `curl`) behind `latch`/`onChange` or an explicit flag.
+- **Dispose what you open.** `await using` inventory/connectors; a leaked SSH connector strands its ControlMaster socket + tempdir.
+- **Report via `ctx`.** Use the callback `ctx` param (`info`/`warn`/`error`); `context()` only in helpers that can't take it. `console.*` only outside `start()`, after it returns.
+- **Inspect every host.** Multi-host `apply` below `maxFailPercent` returns mixed `ApplyResult[]` without throwing — check each `r.success`. `connect()` failures abort the whole batch (see [inventory-apply](inventory-apply.md)).
 
 ## Imports
 
 | Subpath | Contents |
 | --- | --- |
-| `sysopkit` | `apply`, `emit`, `task`, `utility`, `context`, `retry`, `timeout`, `sleep`, `waitUntil`, `waitForReady`, error classes |
+| `sysopkit` | `apply`, `task`, `utility`, `context`, `emit`, `emitChanged`, `onChange`, `latch`, `middleware`, `updateConnectorOptions`, `retry`, `timeout`, `sleep`, `waitUntil`, `waitForReady`, `ConnectorBase`, error classes, `VERBOSITY_*` |
 | `sysopkit/start` | `main`, `start` |
 | `sysopkit/inventory` | `resolveInventory` |
 | `sysopkit/connector/{local,ssh,podman}` | transports |
 | `sysopkit/middleware/{sudo,expect,trace,transform-cmd,chroot}` | connector wrappers |
-| `sysopkit/op/{exec,sh,bash,file,temp,users,rsync,tar,curl,ini,mount,net,ssh,which}` | operations |
-| `sysopkit/reporter/{console,tui}` | reporters |
-| `sysopkit/utils/gpg` | `parseGpgKey`, `showGpgKeys` |
+| `sysopkit/op/{exec,sh,bash,file,temp,users,rsync,tar,curl,ini,mount,net,ssh,which}` | operations (see [ops](ops.md)) |
+| `sysopkit/reporter/{console,tui}` | `ConsoleReporter` (+options/TUI), TUI helpers |
+| `sysopkit/utils/gpg` | `parseGpgKey`, `showGpgKeys` (pure) |
 
-## Changes
-
-Idempotent ops call `emitChanged()` internally when they modify state. React to changes with a latch:
-
-```typescript
-import { latch, onChange, task } from 'sysopkit';
-
-const restart = latch();
-await onChange(restart, async () => {
-  await task('configure', async () => {
-    /* … */
-  });
-});
-if (restart()) {
-  /* restart the service */
-}
-```
-
-`emit(event, data)` propagates up the context parent chain; `onChange(handler, fn)` subscribes to `CHANGE_EVENT` for the duration of `fn` only.
-
-## Utilities, dry-run, errors
-
-- `retry({ attempts, delay, backoff }, fn, { retryOn? })` — skips `AbortError`.
-- `timeout(ms, fn)` — throws `TimeoutError`. `sleep(ms)` rejects with `signal.reason` on abort.
-- `waitUntil(predicate, opts)` — reboot-tolerant polling; `waitForReady(connector)` — connector probe.
-- Dry-run: `SYSOPKIT_DRY_RUN=1` or `start(fn, { dryRun: true })`. Idempotent ops emit changes and change nothing; guard the rest with `context().dryRun`.
-- Verbosity: `SYSOPKIT_VERBOSITY` = `minimal` (0), `normal` (1, default), `trace` (2), `debug` (3).
-- Errors: `OperationError` (op failure), `ConnectorError` (transport), `ExecError` (non-zero exit; carries `cmd`, `exitCode`, `stdout`, `stderr`), `AbortError` (`isAbortError(err)`), `TimeoutError`, `ApplyError`.
+Full signatures/types/endpoints: follow the topic file, then the `.d.ts` in the installed package.

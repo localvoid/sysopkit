@@ -1,10 +1,10 @@
 # @sysopkit/openwrt
 
-Type-safe UCI types and serialization for OpenWrt. Peer dependencies: `sysopkit`, `@sysopkit/linux`. This package only builds config text — writing it to the device and reloading services are `sysopkit` ops (`createFile`, `sh`).
+Type-safe UCI types + serialization for OpenWrt. Peer deps: `sysopkit`, `@sysopkit/linux`. This package only builds config text — writing to the device and reloading services are sysopkit ops (`createFile`, `sh`).
 
-Docs in this directory:
+## Docs in this directory
 
-- [Modules](modules.md) — per-file import map and key types
+- [Modules](modules.md) — per-file import map, section `type:` literals, key types. Read when: choosing the subpath/type for a given `/etc/config/*` file.
 
 ## Pattern
 
@@ -29,14 +29,14 @@ const config: UciNetwork = [
 ];
 
 await createFile({ path: '/etc/config/network', content: serializeUci(config) });
-await sh('service network reload'); // confirm the reload command on the target
+await sh('service network reload'); // confirm the reload command on the target first
 ```
 
-`UciSection<T>` is `{ type, name?, options?, lists? }` — `name` present makes a named section, absent makes an anonymous one. `options` values are strings on the wire (numbers serialize verbatim).
+`UciSection<T> = { type: T, name?, options?: Record<string, string|number>, lists?: Record<string, string[]> }` — `name` present ⇒ named section, absent ⇒ anonymous. `serializeUci` emits `\toption k 'v'` / `\tlist k 'v'` lines, values single-quoted **without escaping** — a value containing `'` corrupts the file; numbers serialize verbatim.
 
-## Rules
+## Always
 
-- **Build the complete file.** `createFile` replaces the content, so a section left out of the array is a section deleted from the device. Carry over sections you are not changing.
-- **Match `type` strings exactly.** They are the device contract; an unknown or misspelled type is silently ignored by the daemon.
-- **`serializeUci` does not validate** against the device's UCI schema. Read the file back from the device when a field's spelling is in doubt.
-- **Reload per subsystem, confirmed on the target.** Commands vary by OpenWrt version and installed packages (`service network reload`, `ubus call system reload`, …) — check what the device accepts before applying.
+- **Build the complete file.** `createFile` replaces content wholesale — a section left out of the array is deleted from the device. Carry over untouched sections (read the current file back first when unsure).
+- **Match `type` strings exactly** (see [modules](modules.md)). They are the device contract; an unknown/misspelled type is silently ignored by the daemon.
+- **`serializeUci` performs no schema validation.** Types check shapes at compile time only; read the on-device file back when a field's spelling is in doubt.
+- **Reload per subsystem, confirmed on the target.** Commands vary by OpenWrt release/packages (`service network reload`, `service dnsmasq reload`, `ubus call system reload`, …) — check what the device accepts before applying.
